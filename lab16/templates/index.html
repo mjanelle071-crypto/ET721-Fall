@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Uploader</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='imguploader_style.css') }}">
+</head>
+<body>
+
+    <h1 class="title">Uploader Image App by Janelle Moncrieffe</h1>
+
+    <form id="uploadForm">
+        <input type="file" name="image" id="imageInput" accept="image/*" required>
+        <button type="submit" class="btnUpload">Upload Image</button>
+    </form>
+
+    <p id="message">Testing</p>
+
+    <h2 class="subtitle">Gallery</h2>
+
+    <div class="gallery">
+        {% for image in images %}
+            <div class="card">
+                <img src="{{ url_for('static', filename='uploads/' + image) }}" alt="Uploaded image">
+            </div>
+        {% endfor %}
+    </div>
+
+    <script src="{{ url_for('static', filename='imguploader_script.js') }}"></script>
+
+</body>
+</html>
