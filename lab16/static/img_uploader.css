@@ -1,91 +1,93 @@
+
 * {
     box-sizing: border-box;
 }
 
-
-img {
-    width: 100%;
-    display: block;
-}
-
-
 body {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     padding: 1.5rem;
+    margin: 0;
+    background-color: white;
 }
-
 
 .title {
     text-align: center;
     color: #3898db;
+    margin-top: 30px;
 }
 
-
 #uploadForm {
-    background-color: rgb(240,250,255);
-    width: 1000px;
+    background-color: rgb(240, 250, 255);
+    width: 100%;
+    max-width: 1000px;
     margin: 2rem auto;
     padding: 2rem;
     border-radius: 5px;
 }
 
-
-#imageInput, .btnupload {
+#imageInput,
+.btnupload {
     font-size: 1.2rem;
-    color: rgb(70,70,70);
+    color: rgb(70, 70, 70);
 }
 
-
-#imageInput::-file-selector-button {
+#imageInput::-webkit-file-upload-button {
     padding: 0.5rem 1.5rem;
     border: none;
+    background-color: #3898db;
     color: white;
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.2s ease;
 }
-
-
-#imageInput::-file-selector-button {
-    background-color: #3898db;
-}
-
 
 .btnupload {
     background-color: darkblue;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
-
-#imageInput::-file-selector-button:hover,
+#imageInput::-webkit-file-upload-button:hover,
 .btnupload:hover {
     background-color: crimson;
 }
 
-
 #message {
     text-align: center;
     font-size: 1.2rem;
-    color: rgb(70,70,70);
     font-style: italic;
+    color: rgb(70, 70, 70);
 }
-
 
 .subtitle {
     color: darkblue;
+    margin-top: 35px;
 }
-
 
 .gallery {
     display: flex;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
-
 .card {
-    margin: 10px;
-    text-align: center;
     width: 300px;
+    margin: 10px;
     overflow: hidden;
     border-radius: 8px;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.empty {
+    color: gray;
+    font-style: italic;
 }

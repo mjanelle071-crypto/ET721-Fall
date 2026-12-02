@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Image Uploader</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='imguploader_style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='img_uploader.css') }}">
 </head>
+
 <body>
 
-    <h1 class="title">Uploader Image App by Janelle Moncrieffe</h1>
+    <h1 class="title">Image Uploader App by Janelle Moncrieffe</h1>
 
     <form id="uploadForm">
-        <input type="file" name="image" id="imageInput" accept="image/*" required>
-        <button type="submit" class="btnUpload">Upload Image</button>
+
+        <input
+            type="file"
+            name="image"
+            id="imageInput"
+            accept="image/png,image/jpeg,image/gif,image/webp"
+            required
+        >
+
+        <button type="submit" class="btnupload">
+            Upload Image
+        </button>
+
     </form>
 
-    <p id="message">Testing</p>
+    <p id="message"></p>
 
     <h2 class="subtitle">Gallery</h2>
 
     <div class="gallery">
+
         {% for image in images %}
+
             <div class="card">
-                <img src="{{ url_for('static', filename='uploads/' + image) }}" alt="Uploaded image">
+                <img
+                    src="{{ url_for('static', filename='uploads/' + image) }}"
+                    alt="Uploaded image"
+                >
             </div>
+
+        {% else %}
+
+            <p class="empty">No images found in the gallery.</p>
+
         {% endfor %}
+
     </div>
 
-    <script src="{{ url_for('static', filename='imguploader_script.js') }}"></script>
+    <script src="{{ url_for('static', filename='img_uploader.js') }}"></script>
 
 </body>
 </html>

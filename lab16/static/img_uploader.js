@@ -1,47 +1,60 @@
-// Upload Image
-document.querySelector('#uploadForm').addEventListener('submit', function(e) {
-    e.preventDefault();
 
+document.querySelector('#uploadForm').addEventListener('submit', function(e) {
+
+    e.preventDefault();
 
     const fileInput = document.querySelector('#imageInput');
     const message = document.querySelector('#message');
-
+    const uploadButton = document.querySelector('.btnupload');
 
     if (!fileInput.files.length) {
-        message.innerText = "Please select an image.";
-        message.style.color = "red";
+        message.innerText = 'Please select an image.';
+        message.style.color = 'red';
         return;
     }
 
-
     const formData = new FormData();
-    formData.append("image", fileInput.files[0]);
+    formData.append('image', fileInput.files[0]);
 
+    uploadButton.disabled = true;
+    uploadButton.innerText = 'Uploading...';
 
     fetch('/upload', {
         method: 'POST',
         body: formData
     })
-    .then(response => response.json())
-    .then(data => {
-        if (data.message) {
-            // Show server success message
-            message.innerText = data.message;
-            message.style.color = "green";
 
+    .then(async response => {
+        const data = await response.json();
 
-            // Optional: reload page after short delay
-            setTimeout(() => {
-                location.reload();
-            }, 1000);
-        } else {
-            message.innerText = data.error || "Upload failed.";
-            message.style.color = "red";
+        if (!response.ok) {
+            throw new Error(data.error || 'Upload failed.');
         }
+
+        return data;
     })
+
+    .then(data => {
+
+        message.innerText = data.message;
+        message.style.color = 'green';
+
+        setTimeout(() => {
+            window.location.reload();
+        }, 1000);
+
+    })
+
     .catch(error => {
-        console.error('Error:', error);
-        message.innerText = "Upload failed.";
-        message.style.color = "red";
+
+        console.error('Upload error:', error);
+
+        message.innerText = error.message;
+        message.style.color = 'red';
+
+        uploadButton.disabled = false;
+        uploadButton.innerText = 'Upload Image';
+
     });
+
 });
